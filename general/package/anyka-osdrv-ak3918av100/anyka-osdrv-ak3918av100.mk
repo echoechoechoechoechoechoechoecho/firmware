@@ -37,6 +37,15 @@ ANYKA_OSDRV_AK3918AV100_LICENSE = PROPRIETARY
 #   d549123091abf09fd722cb505f40938bf88449001d01700859217105e8eda475  sensor_sc3336.ko
 #   604e31f2ece6a03c37f47033868680c07f0a6dd676887c7591b74a99af6573e8  sensor_sc401ai.ko
 #   6f90b193427965f5d341ddf42508c91ae0571613db4c299584519d86fac32472  sensor_sc5238.ko
+# and ak_efuse.ko, which that image lacks, from the stock firmware of a
+# Baseus P1 Pro (S0TV022132, AK3918AV100X, kernel 4.4.282 of 2025-08-29),
+# /usr/modules, unmodified (version 1.0.16):
+#   5dd15b911130d6dc8803d72caf9395dc87f1652a9b3f78a379ee42f59f82a61b  ak_efuse.ko
+# Its probe runs ak_trigger_vcm2, which starts the codec's common-mode
+# reference (VCM2): it clears SYSCTRL 0xA0 bit 3, sets 0xA4 bit 31 and pulses
+# bit 27, steps 0x9C and waits on 0x8C. Without it ak_pcm and its DMA run,
+# but the ADC reads a constant 0x5FFF (the input held at a rail) and the DAC
+# is silent; with it, on that camera, both work from boot.
 #
 # files/kmod/ev300l: the AK3918EV300L builds. No AnyCloud39EV300L SDK is
 # public, and the AV100 ones do not serve it: its ak_isp drives the AV100's
